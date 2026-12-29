@@ -2,7 +2,10 @@ import Fastify, { type FastifyError, type FastifyInstance } from 'fastify';
 import type { Db } from './db/connection.ts';
 import { ApiError } from './errors.ts';
 import { productRoutes } from './routes/products.ts';
+import { replenishmentRoutes } from './routes/replenishment.ts';
+import { salesRoutes } from './routes/sales.ts';
 import { shelfRoutes } from './routes/shelves.ts';
+import { slotRoutes } from './routes/slots.ts';
 import { storeRoutes } from './routes/stores.ts';
 
 export function buildApp(db: Db, options: { logger?: boolean } = {}): FastifyInstance {
@@ -28,5 +31,8 @@ export function buildApp(db: Db, options: { logger?: boolean } = {}): FastifyIns
   storeRoutes(app, db);
   shelfRoutes(app, db);
   productRoutes(app, db);
+  slotRoutes(app, db);
+  replenishmentRoutes(app, db);
+  salesRoutes(app, db);
   return app;
 }

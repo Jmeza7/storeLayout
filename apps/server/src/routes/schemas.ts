@@ -54,3 +54,7 @@ export const productBody = object({
   depthCm: number,
   unitsPerCase: number,
 });
+
+export const slotProductBody = object({ productId: integer });
+export const slotStockBody = object({ stock: number });
+export const thresholdQuery = object({ threshold: { type: 'string', maxLength: 10 } }, []);
