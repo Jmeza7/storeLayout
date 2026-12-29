@@ -3,9 +3,11 @@ import { api, useAction, useResource, type StoreSummary } from './api.ts';
 import { StoreForm } from './components/StoreForm.tsx';
 import { ErrorList } from './components/ui.tsx';
 import { LayoutPage } from './pages/LayoutPage.tsx';
+import { ProductsPage } from './pages/ProductsPage.tsx';
 
 const PAGES: readonly { id: string; label: string; Page: ComponentType<{ storeId: number }> }[] = [
   { id: 'layout', label: 'Layout', Page: LayoutPage },
+  { id: 'products', label: 'Products', Page: ProductsPage },
 ];
 
 const STORE_KEY = 'store-layout.store';

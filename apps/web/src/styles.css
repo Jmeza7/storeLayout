@@ -141,8 +141,41 @@ dialog::backdrop { background: rgb(23 33 30 / 0.45); }
 /* Shelf front view */
 .front { display: grid; border: 1px solid var(--line); border-radius: 4px; background: #e4eae7; }
 .front-level { display: flex; border-bottom: 5px solid #9aa8a3; }
-.slot { position: relative; min-width: 0; border-right: 1px solid #b9c4c0; }
-.slot-label { position: absolute; inset: auto 0 0; padding: 3px 6px; font-size: 0.78rem; line-height: 1.25; background: #fff; }
+.slot {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  white-space: normal;
+  background: none;
+  border: 0;
+  border-right: 1px solid #b9c4c0;
+  border-radius: 0;
+}
+.slot[aria-pressed='true'] { background: none; outline: 3px solid var(--accent); outline-offset: -3px; z-index: 1; }
+.slot-fill { position: absolute; inset: auto 0 0; background: #a9cfc0; }
+.slot-label { position: absolute; inset: auto 3px 3px; padding: 3px 6px; font-size: 0.78rem; line-height: 1.25; background: #fff; border-radius: 3px; }
+.slot-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.slot-stock { display: block; font-variant-numeric: tabular-nums; color: var(--muted); }
+.slot-free .slot-name { color: var(--muted); }
+
+.slot-panel { display: grid; gap: 12px; padding: 14px 0; border-block: 1px solid var(--line); }
+.stock-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: end; width: 100%; }
+.picker { display: grid; gap: 10px; }
+.picker ul { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
+.picker li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 4px; border-top: 1px solid var(--line); line-height: 1.35; }
+
+/* Tables */
+.page { display: grid; gap: 16px; }
+.page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
+.table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+tbody tr:last-child td { border-bottom: 0; }
+th { font-size: 0.85rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row-actions { text-align: right; white-space: nowrap; }
 
 @media (max-width: 1100px) {
   .layout-page { grid-template-columns: minmax(0, 1fr); }

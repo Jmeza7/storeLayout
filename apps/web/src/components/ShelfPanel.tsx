@@ -1,13 +1,26 @@
-import type { Shelf } from '@store-layout/core';
-import { useState } from 'react';
+import { locateSlots, type Product, type Shelf } from '@store-layout/core';
+import { useMemo, useState } from 'react';
 import { api, useAction } from '../api.ts';
 import { ShelfFront } from './ShelfFront.tsx';
 import { EditPlacementForm, EditStructureForm } from './ShelfForms.tsx';
+import { SlotPanel } from './SlotPanel.tsx';
 import { capitalize, ErrorList } from './ui.tsx';
 
-export function ShelfPanel({ shelf, onChanged }: { shelf: Shelf; onChanged: () => Promise<void> }) {
+export function ShelfPanel({
+  shelf,
+  products,
+  onChanged,
+}: {
+  shelf: Shelf;
+  products: readonly Product[];
+  onChanged: () => Promise<void>;
+}) {
+  const [slotId, setSlotId] = useState<number | null>(null);
   const [editing, setEditing] = useState<'placement' | 'structure' | null>(null);
   const { errors, busy, run } = useAction();
+
+  const productsById = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
+  const located = locateSlots(shelf).find(({ slot }) => slot.id === slotId);
 
   const finishEditing = async () => {
     await onChanged();
@@ -21,7 +34,17 @@ export function ShelfPanel({ shelf, onChanged }: { shelf: Shelf; onChanged: () =
       <p className="hint">
         {capitalize(shelf.type)}, {shelf.widthCm} cm wide, {shelf.depthCm} cm deep
       </p>
-      <ShelfFront shelf={shelf} />
+      <ShelfFront
+        shelf={shelf}
+        products={productsById}
+        selectedSlotId={slotId}
+        onSelectSlot={(id) => setSlotId(id === slotId ? null : id)}
+      />
+      {located ? (
+        <SlotPanel key={located.slot.id} shelf={shelf} located={located} products={products} onChanged={onChanged} />
+      ) : (
+        <p className="hint">Click a slot to place a product or change its stock.</p>
+      )}
       <div className="actions">
         <button type="button" aria-expanded={editing === 'placement'} onClick={() => toggle('placement')}>
           Edit shelf

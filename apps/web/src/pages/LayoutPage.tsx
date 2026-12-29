@@ -1,4 +1,4 @@
-import type { Rect } from '@store-layout/core';
+import type { Product, Rect } from '@store-layout/core';
 import { useState } from 'react';
 import { api, useAction, useResource, type StoreDetail } from '../api.ts';
 import { FloorPlan, type Tool } from '../components/FloorPlan.tsx';
@@ -19,12 +19,13 @@ const NEW_SHELF: Rect = { x: 1, y: 1, w: 1, h: 4 };
 
 export function LayoutPage({ storeId }: { storeId: number }) {
   const { data: store, errors: loadErrors, reload } = useResource<StoreDetail>(`/stores/${storeId}`);
+  const { data: products, errors: productErrors } = useResource<Product[]>('/products');
   const [tool, setTool] = useState<Tool>('select');
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [draft, setDraft] = useState<Rect>(NEW_SHELF);
   const painting = useAction();
 
-  if (!store) return <ErrorList errors={loadErrors} />;
+  if (!store || !products) return <ErrorList errors={[...loadErrors, ...productErrors]} />;
   const selected = store.shelves.find((shelf) => shelf.id === selectedId);
   const draftIsVisible =
     tool === 'shelf' &&
@@ -89,7 +90,7 @@ export function LayoutPage({ storeId }: { storeId: number }) {
             onCancel={() => setTool('select')}
           />
         ) : selected ? (
-          <ShelfPanel key={selected.id} shelf={selected} onChanged={reload} />
+          <ShelfPanel key={selected.id} shelf={selected} products={products} onChanged={reload} />
         ) : (
           <div className="empty">
             <h2>{store.shelves.length === 0 ? 'No shelves yet' : 'No shelf selected'}</h2>
