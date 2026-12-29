@@ -1,6 +1,6 @@
 import { slotCapacity, type Product, type Shelf } from '@store-layout/core';
 
-const PX_PER_CM = 2;
+const PX_PER_CM = 2.6;
 
 /** Front view of a shelf, with slots drawn in proportion and filled according to their stock. */
 export function ShelfFront({

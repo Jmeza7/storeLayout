@@ -4,10 +4,14 @@ import { StoreForm } from './components/StoreForm.tsx';
 import { ErrorList } from './components/ui.tsx';
 import { LayoutPage } from './pages/LayoutPage.tsx';
 import { ProductsPage } from './pages/ProductsPage.tsx';
+import { ReplenishmentPage } from './pages/ReplenishmentPage.tsx';
+import { SalesPage } from './pages/SalesPage.tsx';
 
 const PAGES: readonly { id: string; label: string; Page: ComponentType<{ storeId: number }> }[] = [
   { id: 'layout', label: 'Layout', Page: LayoutPage },
   { id: 'products', label: 'Products', Page: ProductsPage },
+  { id: 'replenishment', label: 'Replenishment', Page: ReplenishmentPage },
+  { id: 'sales', label: 'Sales', Page: SalesPage },
 ];
 
 const STORE_KEY = 'store-layout.store';
